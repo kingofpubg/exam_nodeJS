@@ -1,0 +1,95 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <h2 class="main-title">Tree Shop</h2>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="error-msg"><%= error %></div>
+    <% } %>
+
+    <form action="<%= (typeof editTree !== 'undefined' && editTree) ? '/update/' + editTree._id : '/add' %>" method="POST">
+        <div class="form-section">
+            <div class="image-preview">
+                <img id="previewImg" src="<%= (typeof editTree !== 'undefined' && editTree) ? editTree.image : ((typeof oldData !== 'undefined' && oldData.image) ? oldData.image : 'https://placehold.co/300x300?text=Tree+Image') %>" alt="Tree Preview">
+            </div>
+            
+            <div class="form-inputs">
+                <div class="form-group">
+                    <label>Tree Name</label>
+                    <input type="text" name="treename" id="treename" value="<%= (typeof editTree !== 'undefined' && editTree) ? editTree.treename : ((typeof oldData !== 'undefined') ? oldData.treename : '') %>">
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" id="description"><%= (typeof editTree !== 'undefined' && editTree) ? editTree.description : ((typeof oldData !== 'undefined') ? oldData.description : '') %></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <div class="file-input-wrapper">
+                        <input type="text" name="image" id="image" value="<%= (typeof editTree !== 'undefined' && editTree) ? editTree.image : ((typeof oldData !== 'undefined') ? oldData.image : '') %>" oninput="document.getElementById('previewImg').src=this.value">
+                        <button type="button" class="btn-browser">Browser</button>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-add"><%= (typeof editTree !== 'undefined' && editTree) ? 'Save Update' : 'Add' %></button>
+                    <button type="button" class="btn btn-reset" onclick="resetForm()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <table class="tree-table">
+        <thead>
+            <tr>
+                <th class="td-id">Id</th>
+                <th class="td-name">Name</th>
+                <th class="td-img">Image</th>
+                <th>Description</th>
+                <th style="width: 60px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (trees && trees.length > 0) { %>
+                <% trees.forEach((tree, index) => { %>
+                    <tr>
+                        <td class="td-id"><%= index + 1 %></td>
+                        <td class="td-name"><%= tree.treename %></td>
+                        <td class="td-img">
+                            <img src="<%= tree.image || 'https://placehold.co/60x60?text=No+Image' %>" alt="tree">
+                        </td>
+                        <td><%= tree.description %></td>
+                        <td class="action-icons">
+                            <a href="/edit/<%= tree._id %>" style="text-decoration: none; margin-right: 5px;">✏️</a>
+                            <a href="/delete/<%= tree._id %>" style="text-decoration: none;" onclick="return confirm('Bạn có chắc muốn xóa cây này?')">🗑️</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="5" style="text-align: center; color: #999;">Chưa có cây nào trong danh sách.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function resetForm() {
+        document.getElementById('treename').value = '';
+        document.getElementById('description').value = '';
+        document.getElementById('image').value = '';
+        document.getElementById('previewImg').src = 'https://placehold.co/300x300?text=Tree+Image';
+        
+        const errorDiv = document.querySelector('.error-msg');
+        if(errorDiv) errorDiv.style.display = 'none';
+        
+        // Nếu đang sửa mà bấm reset thì quay về trang chủ add mới
+        if(window.location.pathname.includes('/edit')) {
+            window.location.href = '/';
+        }
+    }
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Shop</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #f9f9f9; padding-bottom: 60px; position: relative; min-height: 100vh; }
+        .header-nav { background-color: #83a68f; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; color: white; }
+        .header-nav h1 { font-style: italic; font-size: 24px; font-weight: normal; }
+        .header-nav a { color: #d0e1d4; text-decoration: none; font-size: 16px; margin-left: 20px; }
+        .header-nav a:hover, .header-nav a.active { color: white; text-decoration: underline; }
+        .container { max-width: 900px; margin: 30px auto; background: white; padding: 30px; box-shadow: 0px 0px 10px rgba(0,0,0,0.05); border-radius: 4px; }
+        .main-title { text-align: center; color: #83a68f; margin-bottom: 25px; font-size: 28px; }
+        .form-section { display: flex; gap: 30px; margin-bottom: 40px; align-items: flex-start; }
+        .image-preview { width: 300px; height: 300px; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; background: #fafafa; overflow: hidden; }
+        .image-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .form-inputs { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { color: #666; font-size: 14px; }
+        .form-group input, .form-group textarea { padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 100%; font-size: 14px; }
+        .form-group textarea { resize: none; height: 80px; }
+        .file-input-wrapper { display: flex; gap: 10px; }
+        .btn-browser { background: #e0e0e0; border: 1px solid #ccc; padding: 0 15px; border-radius: 4px; cursor: pointer; }
+        .btn-group { display: flex; justify-content: flex-end; gap: 15px; margin-top: 10px; }
+        .btn { padding: 10px 25px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 14px; }
+        .btn-add { background-color: #83a68f; color: white; }
+        .btn-reset { background-color: #b07d7d; color: white; }
+        .error-msg { color: #cc0000; font-size: 14px; margin-bottom: 15px; text-align: center; font-weight: bold; }
+        .tree-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .tree-table th { background-color: #83a68f; color: white; font-weight: normal; text-align: left; padding: 12px; }
+        .tree-table td { padding: 12px; border-bottom: 1px solid #eee; font-size: 14px; vertical-align: top; }
+        .tree-table tr:nth-child(even) { background-color: #fcfcfc; }
+        .td-id { width: 40px; }
+        .td-name { width: 120px; font-weight: bold; }
+        .td-img { width: 80px; }
+        .td-img img { width: 60px; height: 60px; object-fit: cover; border-radius: 2px; }
+        .action-icons { display: flex; gap: 15px; color: #8da4be; cursor: pointer; justify-content: flex-end; }
+        .footer { background-color: #83a68f; color: white; text-align: left; padding: 12px 30px; font-size: 13px; position: absolute; bottom: 0; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="header-nav">
+        <h1>Tree Shop</h1>
+        <div>
+            <a href="/" class="nav-item">TreeShop</a>
+            <a href="/about" class="nav-item">About me</a>
+        </div>
+    </div>
+    
